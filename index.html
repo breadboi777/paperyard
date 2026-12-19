@@ -289,7 +289,8 @@ const CONTACT = "info@thepaperyard.com";
 
 document.querySelectorAll('[data-checkout]').forEach(a=>{
   const url = CHECKOUT_URLS[a.dataset.checkout];
-  if(url){ a.href = url; a.textContent = a.dataset.checkout === 'digest' ? 'Start the digest' : 'Buy the kit'; }
+  if(url){ a.href = url;
+    a.textContent = {kit:'Buy the kit', pack:'Buy the pack', digest:'Start the digest'}[a.dataset.checkout] || 'Buy now'; }
 });
 
 const form = document.getElementById('signup'), msg = document.getElementById('msg');
